@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET English Paper-1 - Part 7</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f3e5f5; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #4a148c, #7b1fa2); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #e1bee7; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ce93d8; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #4a148c; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #f3e5f5; border-color: #4a148c; }
+        #submit-btn { width: 100%; padding: 15px; background: #4a148c; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #4a148c; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #f3e5f5; border-radius: 5px; font-size: 0.95rem; color: #4a148c; border: 1px dashed #7b1fa2; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #4a148c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET English Paper-1: Part 7</h1>
+        <p>Degrees of Comparison & Types of Sentences</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #4a148c; font-size: 1.2rem;">Time Left: 40:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Your Progress Report</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. 'Rama is taller than Ravi.' What degree is this?", options: ["Positive Degree", "Comparative Degree", "Superlative Degree", "None"], correct: 1, exp: "The word 'taller' (er form) and 'than' indicate Comparative Degree. | 'er' రూపం మరియు 'than' ఉంటే అది Comparative Degree." },
+        { q: "2. Which of the following is in Superlative Degree?", options: ["Good", "Better", "Best", "As good as"], correct: 2, exp: "Good (P), Better (C), Best (S). | Best అనేది సూపర్లేటివ్ రూపం." },
+        { q: "3. Identify the sentence type: 'I went to the market and bought some fruits.'", options: ["Simple Sentence", "Compound Sentence", "Complex Sentence", "None"], correct: 1, exp: "Sentences joined by 'and', 'but', 'or' are Compound. | 'and' వంటి సముచ్చయాలతో కలిపినవి Compound వాక్యాలు." },
+        { q: "4. 'Mount Everest is the highest peak in the world.' Change to Positive Degree:", options: ["Very few peaks are as high as Mount Everest.", "No other peak is as high as Mount Everest.", "Mount Everest is higher than any other peak.", "None"], correct: 1, exp: "Superlative 'The highest' changes to Positive using 'No other...as high as'. | 'The highest' ఉన్నప్పుడు 'No other' వాడాలి." },
+        { q: "5. Identify the sentence type: 'Because it was raining, we stayed at home.'", options: ["Simple Sentence", "Compound Sentence", "Complex Sentence", "Exclamatory"], correct: 2, exp: "A sentence with a dependent clause (Because...) is a Complex Sentence. | 'Because' వంటి లింకర్లు ఉంటే అది Complex Sentence." },
+        { q: "6. Comparative form of the word 'Beautiful' is:", options: ["Beautifuller", "More beautiful", "Most beautiful", "As beautiful as"], correct: 1, exp: "Long adjectives use 'more' for Comparative. | పెద్ద పదాలకు 'more' చేర్చాలి." },
+        { q: "7. 'He is too poor to pay the fees.' Transform into Complex Sentence using 'so...that':", options: ["He is so poor that he cannot pay the fees.", "He is so poor to pay the fees.", "He is poor but pays the fees.", "None"], correct: 0, exp: "'Too...to' changes to 'so...that...not' in Complex sentences. | 'Too...to' ని 'so...that' గా మారుస్తాము." },
+        { q: "8. 'No other city is as big as Mumbai.' Identify the degree:", options: ["Positive Degree", "Comparative Degree", "Superlative Degree", "None"], correct: 0, exp: "'As...as' construction is used in Positive Degree. | 'As...as' ఉంటే అది Positive Degree." },
+        { q: "9. A 'Simple Sentence' consists of:", options: ["Two main clauses", "One main clause and one sub-clause", "Only one main clause | ఒకే ఒక ప్రధాన వాక్యం", "None"], correct: 2, exp: "Simple sentence has only one subject and one predicate. | ఒకే ఒక ఫినిట్ వెర్బ్ ఉంటే అది Simple Sentence." },
+        { q: "10. 'Iron is more useful than any other metal.' Change to Superlative:", options: ["Iron is the most useful metal.", "Iron is very useful metal.", "Iron is more useful metal.", "None"], correct: 0, exp: "'More useful than any other' becomes 'The most useful'. | ఇది సూపర్లేటివ్ లోకి మారినప్పుడు 'The most' వస్తుంది." },
+        { q: "11. 'Despite his illness, he attended the meeting.' What type of sentence is this?", options: ["Simple Sentence", "Compound Sentence", "Complex Sentence", "Imperative"], correct: 0, exp: "Despite/In spite of phrases are used in Simple Sentences. | 'Despite' వంటి ఫ్రేజ్ లు ఉంటే అది Simple Sentence." },
+        { q: "12. Superlative form of 'Little' is:", options: ["Littler", "Less", "Least", "Most little"], correct: 2, exp: "Little (P), Less (C), Least (S). | Little కి సూపర్లేటివ్ 'Least'." },
+        { q: "13. Identify the sentence type: 'Work hard, or you will fail.'", options: ["Simple", "Compound", "Complex", "Negative"], correct: 1, exp: "Joined by coordinate conjunction 'or'. | 'Or' తో కలిపినందున ఇది Compound Sentence." },
+        { q: "14. 'Very few boys in the class are as clever as Ravi.' Change to Comparative:", options: ["Ravi is cleverer than any other boy.", "Ravi is cleverer than most other boys.", "Ravi is the cleverest boy.", "None"], correct: 1, exp: "'Very few' in Positive changes to 'than most other' in Comparative. | 'Very few' ఉంటే 'than most other' వాడాలి." },
+        { q: "15. Change to Simple Sentence: 'He finished his work and went home.'", options: ["After finishing his work, he went home.", "Because he finished his work, he went home.", "He went home so he finished work.", "None"], correct: 0, exp: "Using a participle (Finishing/After finishing) makes it a Simple Sentence. | పార్టిసిపుల్ వాడితే అది సింపుల్ వాక్యంగా మారుతుంది." },
+        { q: "16. 'Prevention is better than cure.' Identify the degree:", options: ["Positive", "Comparative", "Superlative", "None"], correct: 1, exp: "'Better' is comparative of 'Good'. | 'Better' అనేది Comparative రూపం." },
+        { q: "17. 'If you study, you will pass.' What type of sentence is this?", options: ["Simple", "Compound", "Complex", "None"], correct: 2, exp: "'If' is a subordinating conjunction making it a Complex sentence. | 'If' తో మొదలైతే అది Complex Sentence." },
+        { q: "18. Which degree uses 'the' before the adjective?", options: ["Positive", "Comparative", "Superlative", "None"], correct: 2, exp: "We use 'the' before Superlative adjectives (e.g., The best). | సూపర్లేటివ్ అడ్జెక్టివ్స్ ముందు 'the' వాడతాము." },
+        { q: "19. 'Hyderabad is one of the biggest cities in India.' Change to Positive:", options: ["No other city is as big as Hyderabad.", "Very few cities are as big as Hyderabad.", "Hyderabad is bigger than any other city.", "None"], correct: 1, exp: "'One of the' Superlative changes to 'Very few' in Positive. | 'One of the' ఉంటే 'Very few' తో ప్రారంభించాలి." },
+        { q: "20. Compound sentences use 'FANBOYS'. What does 'B' stand for?", options: ["Because", "But", "By", "Before"], correct: 1, exp: "FANBOYS: For, And, Nor, But, Or, Yet, So. | వీటిని కోఆర్డినేట్ కంజంక్షన్స్ అంటారు." },
+        { q: "21. Comparative form of 'Bad' is:", options: ["Badder", "Worse", "Worst", "More bad"], correct: 1, exp: "Bad (P), Worse (C), Worst (S). | Bad కి కంపారిటివ్ 'Worse'." },
+        { q: "22. 'Search his pockets and you will find the key.' Turn into Complex:", options: ["If you search his pockets, you will find the key.", "Searching his pockets, you will find key.", "He searched and found key.", "None"], correct: 0, exp: "Compound 'and' sentences can be converted to Complex using 'If'. | 'If' వాడితే అది కాంప్లెక్స్ వాక్యమవుతుంది." },
+        { q: "23. Positive degree of 'Heavier' is:", options: ["Heavy", "Heaviest", "As heavy as", "More heavy"], correct: 0, exp: "Heavy is the base form. | Heavy అనేది అసలు రూపం." },
+        { q: "24. 'Being rich, he helps the poor.' Identify the sentence type:", options: ["Simple", "Compound", "Complex", "None"], correct: 0, exp: "Starts with a participle phrase 'Being rich' and has one main clause. | ఇది Simple Sentence." },
+        { q: "25. Superlative form of 'Far' for distance is:", options: ["Farrer", "Farther", "Farthest", "Furthest"], correct: 2, exp: "Far, Farther, Farthest (distance). | దూరానికి 'Farthest' వాడతాము." },
+        { q: "26. Change to Compound: 'In spite of his hard work, he failed.'", options: ["He worked hard but he failed.", "Though he worked hard, he failed.", "Because he worked hard, he failed.", "None"], correct: 0, exp: "Simple 'In spite of' changes to Compound using 'but'. | 'But' వాడితే కాంపౌండ్ వాక్యమవుతుంది." },
+        { q: "27. 'Gold is heavier than silver.' Change to Positive degree:", options: ["Silver is not as heavy as gold.", "Silver is heavier than gold.", "No other metal is as heavy as gold.", "None"], correct: 0, exp: "When comparing two things, the positive degree becomes negative. | రెండు వస్తువులను పోల్చినప్పుడు పోజిటివ్ డిగ్రీ నెగిటివ్ లో ఉంటుంది." },
+        { q: "28. 'A man who is brave is respected.' Identify sentence type:", options: ["Simple", "Compound", "Complex", "None"], correct: 2, exp: "Uses relative pronoun 'who' to join a sub-clause. | 'Who' ఉన్నందున ఇది Complex Sentence." },
+        { q: "29. Identify the Comparative Degree word:", options: ["Oldest", "Older", "Old", "As old as"], correct: 1, exp: "Older is the comparative form of Old. | 'er' తో ఉన్నది Comparative." },
+        { q: "30. 'The sun rose and the fog disappeared.' What type of sentence is this?", options: ["Simple", "Compound", "Complex", "None"], correct: 1, exp: "Two independent clauses joined by 'and'. | రెండు స్వతంత్ర వాక్యాలను 'and' కలిపింది." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Rule / వివరణ:</strong> ${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
